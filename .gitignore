@@ -1,0 +1,39 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environments and editor settings
+.venv/
+venv/
+env/
+.conda/
+.vscode/
+.idea/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded tutorial resources
+nltk_data/
+glove.6B*/
+glove.*.txt
+glove.*.zip
+GoogleNews-vectors-negative300.bin.gz
+wiki-news-*.vec*
+crawl-*-subword.zip
+
+# Saved models and array data
+*.bin
+*.model
+*.kv
+*.npy
+*.npz
+
+# Temporary files
+*.tmp
+*.swp
+*~
