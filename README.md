@@ -67,4 +67,16 @@ Each model kept 3,828 distinct words (37.81% of the original vocabulary), coveri
 
 To reproduce the results, restart the kernel, follow the Phase 2 steps above, then run the code cells under **Phase 3 — Word2Vec with CBOW and Skip-gram** in order. The saved run used `PYTHONHASHSEED=0`. To use the same setting, set it before starting VS Code and launching the kernel. Results may vary across environments.
 
-Corpus-trained GloVe and the final Word2Vec–GloVe comparison are pending. The instructor's separate pretrained example still requires `./glove.6B.50d/glove.6B.50d.txt`.
+## Phase 4 — Corpus-trained GloVe
+
+I trained an educational NumPy implementation of the weighted least-squares objective on the Austen corpus. It learns separate target and context vectors and biases from observed word pairs, then adds the two learned vectors for each word. Stanford provides its own C implementation. [Pennington, Socher, and Manning (2014), GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/)
+
+The model uses 50 dimensions, a five-occurrence minimum, a five-word window on either side, and inverse-distance counts. Training uses 20 shuffled epochs, AdaGrad, a learning rate of 0.05, batches of 512 pairs, seed 42, `x_max=100`, and `alpha=0.75`.
+
+The sparse matrix has 3,828 rows and columns, 654,334 observed entries (4.4654% density), and a total weighted count of 1,391,919.83. The learned vectors have shape 3,828 × 50. Mean weighted squared error across the observed entries fell from 0.193289 to 0.017812, a 90.78% reduction. GloVe ranked `affection` first for `marriage`, and the dendrogram first joined `mother` and `sister`. The `money`–`wealth` cosine was −0.640, an example of how this small corpus can yield unexpected similarities.
+
+To reproduce Phase 4, restart the kernel, follow the Phase 2 and Phase 3 steps above, then run the code cells under **Phase 4 — Corpus-trained GloVe** in order. The notebook shows a training-loss plot and a dendrogram for 12 normalized GloVe vectors using Ward linkage and Euclidean distance. The final Word2Vec–GloVe comparison is pending.
+
+### Optional pretrained tutorial
+
+The instructor's pretrained example skips itself when its file is missing. To run that example, download the Wikipedia 2014 + Gigaword 5 archive `glove.6B.zip` from Stanford. Extract `glove.6B.50d.txt` into a folder named `glove.6B.50d` under the repository root, then run the tutorial cells in order. The corpus-trained Austen section runs independently of this archive. [Stanford GloVe downloads](https://nlp.stanford.edu/projects/glove/)
