@@ -57,6 +57,14 @@ The final vocabulary has **10,124** distinct lowercase words. Raw counts include
 
 1. Open the repository folder in VS Code and select the `embeddings-workshop` kernel.
 2. Run the first code cell, **Resource setup for the instructor tutorial and my workshop**. It checks the local `nltk_data` folder and downloads missing copies of `punkt`, `punkt_tab`, `gutenberg`, and `brown`. The first download needs internet access. Brown supports the instructor's clustering tutorial.
-3. Run the code cells under **Individual workshop implementation** from top to bottom. The validation cell prints the counts and checks `processed_sentences`.
+3. Run the code cells under **Individual workshop implementation** through **Corpus validation**. The validation cell prints the counts and checks `processed_sentences`.
 
-Phase 2 document collection and preprocessing are complete. Word2Vec and GloVe training are pending. The original pretrained GloVe example requires `./glove.6B.50d/glove.6B.50d.txt`, so use the targeted steps above for Phase 2.
+## Phase 3 — Word2Vec
+
+Phase 3 is complete. I trained two Gensim 4.3.3 models on the same 15,940 sentences. CBOW predicts a center word from its neighbors. Skip-gram predicts the neighbors from the center word. Each model used 50 dimensions, a window of up to five words on either side, a five-occurrence minimum, 20 epochs, one worker, and seed 42. Both used five negative samples with hierarchical softmax disabled.
+
+Each model kept 3,828 distinct words (37.81% of the original vocabulary), covering 347,493 of 358,485 token occurrences (96.93%). Both models ranked `companion` first for `friend`, while their first neighbors for `family` differed. These examples reflect contexts in the Austen novels.
+
+To reproduce the results, restart the kernel, follow the Phase 2 steps above, then run the code cells under **Phase 3 — Word2Vec with CBOW and Skip-gram** in order. The saved run used `PYTHONHASHSEED=0`. To use the same setting, set it before starting VS Code and launching the kernel. Results may vary across environments.
+
+Corpus-trained GloVe and the final Word2Vec–GloVe comparison are pending. The instructor's separate pretrained example still requires `./glove.6B.50d/glove.6B.50d.txt`.
